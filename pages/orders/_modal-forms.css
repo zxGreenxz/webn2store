@@ -1,0 +1,421 @@
+/* ===== MODAL FORMS & TABLES STYLES ===== */
+
+/* Form Grid */
+.order-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.modal-body .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-body .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.modal-body .form-group input,
+.modal-body .form-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.modal-body .form-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.value-display {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f8fafc;
+    color: #334155;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.image-dropzone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 4px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    background: white;
+    height: 80px;
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden; /* Default state for main image dropzone */
+    flex-shrink: 0;
+    position: relative; /* Ensure positioning context for absolute children */
+}
+.image-dropzone:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: #eff6ff;
+}
+
+/* Remove hover zoom effect, now handled by JS lightbox */
+.order-info-grid .image-dropzone.has-image img:hover {
+    /* No longer needed, JS will handle */
+}
+
+.image-dropzone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+/* Product List */
+.product-list-section {
+    margin-top: 24px;
+}
+
+.section-controls {
+    margin-bottom: 16px;
+}
+
+.btn-create-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 44px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-create-product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.product-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.product-list-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.btn-select-from-inventory {
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #374151;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-table-wrapper {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+}
+
+.product-table-wrapper table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+}
+
+.product-table-wrapper th,
+.product-table-wrapper td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.product-table-wrapper th {
+    background: #f8fafc;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.product-table-wrapper td {
+    padding: 8px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.product-table-wrapper input,
+.product-table-wrapper select {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.product-table-wrapper td.image-cell {
+    position: relative;
+}
+
+.product-table-wrapper .btn-delete-image {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(239, 68, 68, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 0;
+}
+
+.product-table-wrapper .image-dropzone.has-image + .btn-delete-image {
+    display: flex;
+}
+
+.product-table-wrapper .image-dropzone {
+    height: 80px;
+    width: 80px;
+    padding: 4px;
+    font-size: 12px;
+    overflow: visible; /* Allow hover image to go outside */
+    position: relative;
+    margin: 0 auto;
+}
+
+/* Remove hover zoom effect, now handled by JS lightbox */
+.product-table-wrapper .image-dropzone.has-image img:hover {
+    /* No longer needed, JS will handle */
+}
+
+.product-table-wrapper .action-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.product-table-wrapper .btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    padding: 4px;
+}
+.product-table-wrapper .btn-action:hover {
+    color: #3b82f6;
+}
+.product-table-wrapper .btn-action.delete:hover {
+    color: #ef4444;
+}
+
+.product-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-add-product {
+    margin-top: 16px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #374151;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Summary */
+.order-summary {
+    margin-top: 24px;
+    max-width: 400px;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+}
+
+.summary-row label {
+    color: #475569;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-row .value {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.summary-row.total {
+    font-size: 18px;
+    font-weight: 700;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.summary-row input[type="number"] {
+    width: 120px;
+    text-align: right;
+}
+
+/* Custom Tooltip */
+.tooltip-host {
+    position: relative;
+}
+.tooltip-host:hover::after,
+.tooltip-always-visible[data-tooltip]:not([data-tooltip=""])::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1e293b;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 110;
+    opacity: 1;
+    transition: none; /* Instant display */
+    pointer-events: none;
+}
+.tooltip-host:hover::before,
+.tooltip-always-visible[data-tooltip]:not([data-tooltip=""])::before {
+    content: '';
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    border: 6px solid transparent;
+    border-top-color: #1e293b;
+    z-index: 110;
+    opacity: 1;
+    transition: none;
+    pointer-events: none;
+}
+
+/* Styles for Create Product Modal */
+#createProductModal .product-table-wrapper table {
+    min-width: auto; /* Override min-width for this specific table */
+}
+
+#createProductModal .product-table-wrapper th,
+#createProductModal .product-table-wrapper td {
+    white-space: normal;
+}
+
+#createProductModal .product-table-wrapper input[type="text"] {
+    min-width: 150px;
+}
+
+#createProductModal .product-table-wrapper input[type="number"] {
+    width: 100px;
+}
+
+/* Price input warning */
+.product-table-wrapper input.price-warning {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Variants edit section in modal */
+.variants-edit-section {
+    margin-top: 24px;
+}
+
+.variants-edit-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 12px;
+}
+
+#editVariantsTable {
+    min-width: auto;
+    table-layout: fixed;
+    width: 100%;
+}
+
+#editVariantsTable th:nth-child(1),
+#editVariantsTable td:nth-child(1) {
+    width: 45%;
+    text-align: left;
+    word-break: break-word;
+}
+
+#editVariantsTable th:nth-child(2),
+#editVariantsTable td:nth-child(2) {
+    width: 20%;
+}
+
+#editVariantsTable th:nth-child(3),
+#editVariantsTable td:nth-child(3) {
+    width: 17.5%;
+}
+
+#editVariantsTable th:nth-child(4),
+#editVariantsTable td:nth-child(4) {
+    width: 17.5%;
+}
+
+#editVariantsTable input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
